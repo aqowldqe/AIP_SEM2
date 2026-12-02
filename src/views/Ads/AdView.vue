@@ -10,7 +10,7 @@
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
-            <modal-dialog :ad="ad"></modal-dialog>
+            <modal-dialog :ad="ad" v-if="isOwner"></modal-dialog>
             <v-btn color="success">Buy</v-btn>
           </v-card-actions>
         </v-card>
@@ -28,6 +28,10 @@ export default {
     ad () {
       const id = this.id
       return this.$store.getters.adById(id)
+    },
+    isOwner () {
+      const user = this.$store.getters.user
+      return !!this.ad && !!user && this.ad.userId == user.id
     }
   },
   components: {

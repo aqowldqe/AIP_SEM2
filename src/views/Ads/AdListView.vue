@@ -6,7 +6,7 @@
 
         <v-card
           class="elevation-10 mb-5"
-          v-for="ad in ads"
+          v-for="ad in myAds"
           :key="ad.id"
         >
           <v-row>
@@ -35,38 +35,9 @@
 
 <script>
 export default {
-  data () {
-    return {
-      ads: [
-        {
-          title: 'Горный велосипед Stels Navigator 29"',
-          desc: 'Алюминиевая рама 19", 21 скорость, дисковые тормоза. Пробег около 800 км, состояние отличное. Цена 24 500 ₽.',
-          promo: true,
-          src: '/img/bike-1.svg',
-          id: '1'
-        },
-        {
-          title: 'Шоссейный велосипед Merida Scultura',
-          desc: 'Карбоновая рама, группа Shimano 105, лёгкие колёса. Для тренировок и гонок. Цена 89 000 ₽.',
-          promo: true,
-          src: '/img/bike-2.svg',
-          id: '2'
-        },
-        {
-          title: 'Городской велосипед Aist Cruiser',
-          desc: 'Удобная посадка, багажник, крылья и фонарь в комплекте. Идеален для поездок по городу. Цена 12 900 ₽.',
-          promo: true,
-          src: '/img/bike-3.svg',
-          id: '3'
-        },
-        {
-          title: 'Детский велосипед Novatrack 16"',
-          desc: 'Для детей 4–6 лет, съёмные боковые колёса, защита цепи. Почти новый. Цена 5 200 ₽.',
-          promo: true,
-          src: '/img/bike-4.svg',
-          id: '4'
-        }
-      ]
+  computed: {
+    myAds () {
+      return this.$store.getters.myAds
     }
   }
 }

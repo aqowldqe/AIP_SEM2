@@ -8,7 +8,7 @@
             <v-toolbar-title>Login</v-toolbar-title>
           </v-toolbar>
           <v-card-text>
-            <v-form v-model="valid" ref="form">
+            <v-form v-model="valid" ref="form" validate-on="blur">
               <v-text-field
                 prepend-icon="mdi-account"
                 name="email"

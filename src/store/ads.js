@@ -98,8 +98,11 @@ export default {
         return ad.promo
       })
     },
-    myAds (state) {
-      return state.ads
+    myAds (state, getters) {
+      if (getters.user == null) return []
+      return state.ads.filter(ad => {
+        return ad.userId == getters.user.id
+      })
     },
     adById (state) {
       return id => {

@@ -4,9 +4,10 @@
       <v-col cols="12" sm="8" lg="6">
         <h1 class="text-h4 text-medium-emphasis mb-3 mt-3">My ads</h1>
 
+        <!-- Гл. 8, 16.4: объявления только залогиненного пользователя -->
         <v-card
           class="elevation-10 mb-5"
-          v-for="ad in myAds"
+          v-for="ad in ads"
           :key="ad.id"
         >
           <v-row>
@@ -28,6 +29,9 @@
           </v-row>
         </v-card>
 
+        <p v-if="ads.length === 0" class="text-medium-emphasis">
+          You have no ads yet. Create the first one in "New ad".
+        </p>
       </v-col>
     </v-row>
   </v-container>
@@ -36,7 +40,7 @@
 <script>
 export default {
   computed: {
-    myAds () {
+    ads () {
       return this.$store.getters.myAds
     }
   }

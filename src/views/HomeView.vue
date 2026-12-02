@@ -1,15 +1,67 @@
 <template>
-  <v-container>
-    <v-row justify="center">
-      <h1>Home</h1>
-    </v-row>
-  </v-container>
+  <div>
+    <v-container>
+      <v-row justify="center">
+        <v-col cols="12">
+          <v-carousel height="400">
+            <v-carousel-item cover></v-carousel-item>
+          </v-carousel>
+        </v-col>
+      </v-row>
+    </v-container>
+    <v-container>
+      <v-row justify="center">
+        <v-col cols="12">
+          <v-card>
+            <v-img height="200px"></v-img>
+            <v-card-title>Здесь будет заголовок</v-card-title>
+            <v-card-text>Здесь будет описание</v-card-text>
+            <v-card-actions>
+              <v-spacer></v-spacer>
+              <v-btn variant="text">Open</v-btn>
+              <v-btn color="primary">Buy</v-btn>
+            </v-card-actions>
+          </v-card>
+        </v-col>
+      </v-row>
+    </v-container>
+  </div>
 </template>
 
 <script>
 export default {
   data () {
     return {
+      ads: [
+        {
+          title: 'Горный велосипед Stels Navigator 29"',
+          desc: 'Алюминиевая рама 19", 21 скорость, дисковые тормоза. Пробег около 800 км, состояние отличное. Цена 24 500 ₽.',
+          promo: true,
+          src: '/img/bike-1.svg',
+          id: '1'
+        },
+        {
+          title: 'Шоссейный велосипед Merida Scultura',
+          desc: 'Карбоновая рама, группа Shimano 105, лёгкие колёса. Для тренировок и гонок. Цена 89 000 ₽.',
+          promo: true,
+          src: '/img/bike-2.svg',
+          id: '2'
+        },
+        {
+          title: 'Городской велосипед Aist Cruiser',
+          desc: 'Удобная посадка, багажник, крылья и фонарь в комплекте. Идеален для поездок по городу. Цена 12 900 ₽.',
+          promo: true,
+          src: '/img/bike-3.svg',
+          id: '3'
+        },
+        {
+          title: 'Детский велосипед Novatrack 16"',
+          desc: 'Для детей 4–6 лет, съёмные боковые колёса, защита цепи. Почти новый. Цена 5 200 ₽.',
+          promo: true,
+          src: '/img/bike-4.svg',
+          id: '4'
+        }
+      ]
     }
   }
 }

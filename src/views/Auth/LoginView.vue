@@ -2,12 +2,22 @@
   <v-container>
     <v-row justify="center">
       <v-col cols="12" sm="8" lg="6">
+        <!-- Появляется, если auth_guard перебросил сюда с закрытой страницы -->
+        <v-alert
+          v-if="$route.query.loginError"
+          type="warning"
+          variant="tonal"
+          class="mb-4"
+        >
+          Please log in to view this page
+        </v-alert>
 
         <v-card class="elevation-12">
           <v-toolbar color="primary">
             <v-toolbar-title>Login</v-toolbar-title>
           </v-toolbar>
           <v-card-text>
+            <!-- Гл. 3.3, 4.3: валидация при смене фокуса (lazy-validation в Vuetify 3 = validate-on="blur") -->
             <v-form v-model="valid" ref="form" validate-on="blur">
               <v-text-field
                 prepend-icon="mdi-account"
@@ -62,11 +72,13 @@ export default {
     }
   },
   computed: {
+    // Гл. 14.3: лоудер
     loading () {
       return this.$store.getters.loading
     }
   },
   methods: {
+    // В Vuetify 3 validate() асинхронный, поэтому async/await
     async onSubmit () {
       const { valid } = await this.$refs.form.validate()
       if (valid) {

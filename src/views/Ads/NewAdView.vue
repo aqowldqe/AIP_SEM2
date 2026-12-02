@@ -49,7 +49,8 @@
             <v-btn
               color="success"
               @click="createAd"
-              :disabled="!valid"
+              :loading="loading"
+              :disabled="!valid || loading"
             >Create Ad</v-btn>
           </v-col>
         </v-row>
@@ -66,6 +67,11 @@ export default {
       title: '',
       description: '',
       promo: false
+    }
+  },
+  computed: {
+    loading () {
+      return this.$store.getters.loading
     }
   },
   methods: {

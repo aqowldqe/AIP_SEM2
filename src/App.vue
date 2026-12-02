@@ -1,5 +1,20 @@
 <template>
-  <h1>Очистили стартовый проект</h1>
+  <v-app>
+    <v-navigation-drawer></v-navigation-drawer>
+
+    <v-app-bar color="primary">
+      <v-app-bar-nav-icon></v-app-bar-nav-icon>
+      <v-spacer></v-spacer>
+      <v-toolbar-items class="hidden-sm-and-down">
+        <v-btn>Link One</v-btn>
+        <v-btn>Link Two</v-btn>
+        <v-btn>Link Three</v-btn>
+      </v-toolbar-items>
+    </v-app-bar>
+
+    <v-main>
+    </v-main>
+  </v-app>
 </template>
 
 <script>

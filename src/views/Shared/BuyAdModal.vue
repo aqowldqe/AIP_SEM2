@@ -36,8 +36,8 @@
         <v-col cols="12">
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn variant="text">Close</v-btn>
-            <v-btn color="success">Buy it!</v-btn>
+            <v-btn variant="text" @click="onClose">Close</v-btn>
+            <v-btn color="success" @click="onSave">Buy it!</v-btn>
           </v-card-actions>
         </v-col>
       </v-row>
@@ -53,6 +53,29 @@ export default {
       modal: false,
       name: '',
       phone: ''
+    }
+  },
+  methods: {
+    onClose () {
+      this.name = ''
+      this.phone = ''
+      this.modal = false
+    },
+    onSave () {
+      if (this.name !== '' && this.phone !== '') {
+        // store заказов появится в п. 18.5, поэтому пока оборачиваем в Promise.resolve
+        Promise.resolve(this.$store.dispatch('createOrder', {
+          name: this.name,
+          phone: this.phone,
+          adId: this.ad.id,
+          userId: this.ad.userId
+        }))
+          .finally(() => {
+            this.name = ''
+            this.phone = ''
+            this.modal = false
+          })
+      }
     }
   }
 }

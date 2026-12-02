@@ -24,6 +24,7 @@
                 v-model="password"
                 :rules="passwordRules"
               ></v-text-field>
+              <!-- Гл. 4.2: подтверждение пароля -->
               <v-text-field
                 prepend-icon="mdi-lock"
                 name="confirm-password"
@@ -74,6 +75,7 @@ export default {
     }
   },
   computed: {
+    // Гл. 13.4: лоудер
     loading () {
       return this.$store.getters.loading
     }
@@ -87,6 +89,13 @@ export default {
           password: this.password
         }
         this.$store.dispatch('registerUser', user)
+          .then(() => {
+            // Гл. 13.5: редирект после успешной регистрации
+            this.$router.push('/')
+          })
+          .catch((err) => {
+            console.log(err.message)
+          })
       }
     }
   }

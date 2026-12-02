@@ -20,7 +20,10 @@ export default {
 
   actions: {
     registerUser ({ commit }, { email, password }) {
+      commit('clearError')
+      commit('setLoading', true)
       commit('setUser', new User(1, email, password))
+      commit('setLoading', false)
     }
   },
 

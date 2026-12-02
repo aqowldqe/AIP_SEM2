@@ -75,7 +75,8 @@ export default {
         const ad = {
           title: this.title,
           desc: this.description,
-          promo: this.promo
+          promo: this.promo,
+          src: '/img/bike-new.svg'
         }
         console.log(ad)
       }

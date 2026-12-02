@@ -1,7 +1,59 @@
 <template>
   <v-container>
-    <v-row justify="center">
-      <h1>Create Ad</h1>
+    <v-row>
+      <v-col cols="12" sm="10" md="8" class="mx-auto">
+        <h1 class="text-h4 text-medium-emphasis mb-3 mt-3">Create Ad</h1>
+
+        <v-form v-model="valid" ref="form" validate-on="blur">
+          <v-text-field
+            name="title"
+            label="Ad Title"
+            type="text"
+            v-model="title"
+            :rules="[v => !!v || 'Title is required']"
+          ></v-text-field>
+          <v-textarea
+            name="description"
+            label="Ad Description"
+            v-model="description"
+            :rules="[v => !!v || 'Description is required']"
+            class="mb-3"
+          ></v-textarea>
+        </v-form>
+
+        <v-row>
+          <v-col cols="12">
+            <v-btn class="mt-3" color="warning">
+              Upload
+              <v-icon end icon="mdi-cloud-upload"></v-icon>
+            </v-btn>
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="12">
+            <img src="/img/bike-new.svg" height="150" class="mt-3" alt="preview" />
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="12">
+            <v-switch
+              v-model="promo"
+              label="Ad to Promo?"
+              color="primary"
+            ></v-switch>
+          </v-col>
+        </v-row>
+        <v-row>
+          <v-col cols="12" class="d-flex">
+            <v-spacer></v-spacer>
+            <v-btn
+              color="success"
+              @click="createAd"
+              :disabled="!valid"
+            >Create Ad</v-btn>
+          </v-col>
+        </v-row>
+      </v-col>
     </v-row>
   </v-container>
 </template>

@@ -47,9 +47,18 @@ export default {
     ]
   },
 
-  mutations: {},
+  mutations: {
+    createAd (state, payload) {
+      state.ads.push(payload)
+    }
+  },
 
-  actions: {},
+  actions: {
+    createAd ({ commit }, payload) {
+      payload.id = Math.random().toString()
+      commit('createAd', payload)
+    }
+  },
 
   getters: {
     ads (state) {

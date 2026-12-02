@@ -14,6 +14,7 @@
                 label="Email"
                 type="email"
                 v-model="email"
+                :rules="emailRules"
               ></v-text-field>
               <v-text-field
                 prepend-icon="mdi-lock"
@@ -21,6 +22,7 @@
                 label="Password"
                 type="password"
                 v-model="password"
+                :rules="passwordRules"
               ></v-text-field>
             </v-form>
           </v-card-text>
@@ -39,7 +41,16 @@ export default {
   data () {
     return {
       email: '',
-      password: ''
+      password: '',
+      valid: false,
+      emailRules: [
+        v => !!v || 'E-mail is required',
+        v => /.+@.+\..+/.test(v) || 'E-mail must be valid'
+      ],
+      passwordRules: [
+        v => !!v || 'Password is required',
+        v => (v && v.length >= 6) || 'Password must be more or equal than 6 characters'
+      ]
     }
   }
 }

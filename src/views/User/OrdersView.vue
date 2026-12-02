@@ -4,6 +4,7 @@
       <v-col cols="12" sm="8" lg="6">
         <h1 class="text-h4 text-medium-emphasis mb-3 mt-3">Orders</h1>
 
+        <!-- Гл. 6, 19.2: заказы на объявления текущего пользователя -->
         <v-list lines="two">
           <v-list-item v-for="order in orders" :key="order.id">
             <template v-slot:prepend>
@@ -24,6 +25,9 @@
           </v-list-item>
         </v-list>
 
+        <p v-if="orders.length === 0" class="text-medium-emphasis">
+          No orders yet.
+        </p>
       </v-col>
     </v-row>
   </v-container>
@@ -31,15 +35,13 @@
 
 <script>
 export default {
-  data () {
-    return {
-      orders: [
-        { id: '123', name: 'Костя', phone: '+7 (978) 000-00-05', adId: '1', done: true },
-        { id: '124', name: 'Ольга', phone: '+7 (978) 111-22-33', adId: '2', done: false }
-      ]
+  computed: {
+    orders () {
+      return this.$store.getters.orders
     }
   },
   methods: {
+    // Гл. 6.3: отметка обработанного заказа
     markDone (order) {
       order.done = !order.done
     }

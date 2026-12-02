@@ -78,7 +78,7 @@ export default {
           promo: this.promo,
           src: '/img/bike-new.svg'
         }
-        console.log(ad)
+        this.$store.dispatch('createAd', ad)
       }
     }
   }

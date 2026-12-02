@@ -62,6 +62,23 @@
 export default {
   data () {
     return {
+      valid: false,
+      title: '',
+      description: '',
+      promo: false
+    }
+  },
+  methods: {
+    async createAd () {
+      const { valid } = await this.$refs.form.validate()
+      if (valid) {
+        const ad = {
+          title: this.title,
+          desc: this.description,
+          promo: this.promo
+        }
+        console.log(ad)
+      }
     }
   }
 }

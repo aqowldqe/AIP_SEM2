@@ -22,16 +22,22 @@
     </v-container>
 
     <v-container>
-      <v-row justify="center">
-        <v-col cols="12">
+      <v-row>
+        <v-col
+          cols="12"
+          sm="6"
+          md="4"
+          v-for="ad in ads"
+          :key="ad.id"
+        >
           <v-card>
-            <v-img height="200px"></v-img>
-            <v-card-title>Здесь будет заголовок</v-card-title>
-            <v-card-text>Здесь будет описание</v-card-text>
+            <v-img :src="ad.src" height="200px" cover></v-img>
+            <v-card-title>{{ ad.title }}</v-card-title>
+            <v-card-text>{{ ad.desc }}</v-card-text>
             <v-card-actions>
               <v-spacer></v-spacer>
-              <v-btn variant="text">Open</v-btn>
-              <v-btn color="primary">Buy</v-btn>
+              <v-btn variant="text" :to="'/ad/' + ad.id">Open</v-btn>
+              <v-btn color="warning">Buy</v-btn>
             </v-card-actions>
           </v-card>
         </v-col>

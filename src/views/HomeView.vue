@@ -1,11 +1,16 @@
 <template>
-  <div class="home">
-    <h1>This is a home page</h1>
-  </div>
+  <v-container>
+    <v-row justify="center">
+      <h1>Home</h1>
+    </v-row>
+  </v-container>
 </template>
 
 <script>
 export default {
-  name: 'HomeView'
+  data () {
+    return {
+    }
+  }
 }
 </script>

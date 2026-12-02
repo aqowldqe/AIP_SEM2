@@ -3,10 +3,10 @@
     <v-row>
       <v-col cols="12">
         <v-card class="mt-5">
-          <v-img height="400px" src="/img/bike-1.svg" cover></v-img>
+          <v-img height="400px" :src="ad.src" cover></v-img>
           <v-card-text>
-            <h1 class="text-primary mb-3">Lorem Ipsum</h1>
-            <p>Lorem Ipsum - это текст-"рыба", часто используемый в печати и вэб-дизайне.</p>
+            <h1 class="text-primary mb-3">{{ ad.title }}</h1>
+            <p>{{ ad.desc }}</p>
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
@@ -21,8 +21,11 @@
 
 <script>
 export default {
-  data () {
-    return {
+  props: ['id'],
+  computed: {
+    ad () {
+      const id = this.id
+      return this.$store.getters.adById(id)
     }
   }
 }

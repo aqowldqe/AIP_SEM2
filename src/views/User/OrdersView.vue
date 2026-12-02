@@ -11,6 +11,7 @@
                 :model-value="order.done"
                 color="primary"
                 hide-details
+                @update:model-value="markDone(order)"
               ></v-checkbox>
             </template>
 
@@ -36,6 +37,11 @@ export default {
         { id: '123', name: 'Костя', phone: '+7 (978) 000-00-05', adId: '1', done: true },
         { id: '124', name: 'Ольга', phone: '+7 (978) 111-22-33', adId: '2', done: false }
       ]
+    }
+  },
+  methods: {
+    markDone (order) {
+      order.done = !order.done
     }
   }
 }

@@ -1,12 +1,28 @@
 // Модуль пользователя (запрос на сервер имитируется заглушкой)
+class User {
+  constructor (id, email, password) {
+    this.id = id
+    this.email = email
+    this.password = password
+  }
+}
+
 export default {
   state: {
     user: null
   },
 
-  mutations: {},
+  mutations: {
+    setUser (state, payload) {
+      state.user = payload
+    }
+  },
 
-  actions: {},
+  actions: {
+    registerUser ({ commit }, { email, password }) {
+      commit('setUser', new User(1, email, password))
+    }
+  },
 
   getters: {
     user (state) {

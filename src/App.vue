@@ -1,5 +1,6 @@
 <template>
   <v-app>
+    <!-- Гл. 2.3–2.4: боковое меню (drawer) -->
     <v-navigation-drawer v-model="drawer">
       <v-list-item>
         <v-list-item-title class="text-h6">ВелоРынок</v-list-item-title>
@@ -19,9 +20,18 @@
           </template>
           <v-list-item-title>{{ link.title }}</v-list-item-title>
         </v-list-item>
+
+        <!-- Гл. 15.3: Logout -->
+        <v-list-item @click="onLogout" v-if="isUserLoggedIn">
+          <template v-slot:prepend>
+            <v-icon icon="mdi-exit-to-app"></v-icon>
+          </template>
+          <v-list-item-title>Logout</v-list-item-title>
+        </v-list-item>
       </v-list>
     </v-navigation-drawer>
 
+    <!-- Гл. 2.1–2.5, 5.1: верхняя панель -->
     <v-app-bar color="primary">
       <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
       <v-toolbar-title>
@@ -37,6 +47,10 @@
           <v-icon start :icon="link.icon"></v-icon>
           {{ link.title }}
         </v-btn>
+        <v-btn @click="onLogout" v-if="isUserLoggedIn">
+          <v-icon start icon="mdi-exit-to-app"></v-icon>
+          Logout
+        </v-btn>
       </v-toolbar-items>
     </v-app-bar>
 
@@ -44,6 +58,7 @@
       <router-view></router-view>
     </v-main>
 
+    <!-- Гл. 14.4: снекбар для вывода ошибок -->
     <v-snackbar
       v-model="showError"
       multi-line
@@ -81,6 +96,7 @@ export default {
     isUserLoggedIn () {
       return this.$store.getters.isUserLoggedIn
     },
+    // Гл. 15.2: меню зависит от того, залогинен ли пользователь
     links () {
       if (this.isUserLoggedIn) {
         return [
@@ -99,6 +115,10 @@ export default {
   methods: {
     closeError () {
       this.$store.dispatch('clearError')
+    },
+    onLogout () {
+      this.$store.dispatch('logoutUser')
+      this.$router.push('/')
     }
   }
 }

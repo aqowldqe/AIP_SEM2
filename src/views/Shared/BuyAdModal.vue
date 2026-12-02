@@ -58,6 +58,7 @@ export default {
       modal: false,
       name: '',
       phone: '',
+      // Гл. 18.4: локальный лоудер модального окна
       localLoading: false
     }
   },
@@ -70,13 +71,12 @@ export default {
     onSave () {
       if (this.name !== '' && this.phone !== '') {
         this.localLoading = true
-        // store заказов появится в п. 18.5, поэтому пока оборачиваем в Promise.resolve
-        Promise.resolve(this.$store.dispatch('createOrder', {
+        this.$store.dispatch('createOrder', {
           name: this.name,
           phone: this.phone,
           adId: this.ad.id,
           userId: this.ad.userId
-        }))
+        })
           .finally(() => {
             this.localLoading = false
             this.name = ''

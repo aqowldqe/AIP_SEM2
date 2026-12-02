@@ -21,6 +21,7 @@
           ></v-textarea>
         </v-form>
 
+        <!-- Гл. 7.1: кнопка загрузки (заглушка), превью и переключатель promo -->
         <v-row>
           <v-col cols="12">
             <v-btn class="mt-3" color="warning">
@@ -70,6 +71,7 @@ export default {
     }
   },
   computed: {
+    // Гл. 16.3: лоудер
     loading () {
       return this.$store.getters.loading
     }
@@ -82,9 +84,17 @@ export default {
           title: this.title,
           desc: this.description,
           promo: this.promo,
+          // Гл. 11.1: загрузка файла ещё не реализована — статичная картинка
           src: '/img/bike-new.svg'
         }
         this.$store.dispatch('createAd', ad)
+          .then(() => {
+            // Гл. 16.5: редирект после успешного создания
+            this.$router.push('/list')
+          })
+          .catch((err) => {
+            console.log(err)
+          })
       }
     }
   }

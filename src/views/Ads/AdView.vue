@@ -2,7 +2,8 @@
   <v-container>
     <v-row>
       <v-col cols="12">
-        <v-card class="mt-5">
+        <!-- Гл. 9, 10.5: детальный просмотр объявления -->
+        <v-card class="mt-5" v-if="ad">
           <v-img height="400px" :src="ad.src" cover></v-img>
           <v-card-text>
             <h1 class="text-primary mb-3">{{ ad.title }}</h1>
@@ -10,10 +11,15 @@
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
+            <!-- Гл. 17.6: редактировать может только владелец -->
             <modal-dialog :ad="ad" v-if="isOwner"></modal-dialog>
-            <v-btn color="success">Buy</v-btn>
+            <buy-ad-modal :ad="ad"></buy-ad-modal>
           </v-card-actions>
         </v-card>
+
+        <v-alert v-else type="error" variant="tonal" class="mt-5">
+          Ad not found
+        </v-alert>
       </v-col>
     </v-row>
   </v-container>

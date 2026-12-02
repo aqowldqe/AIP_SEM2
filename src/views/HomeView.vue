@@ -1,5 +1,6 @@
 <template>
   <div>
+    <!-- Гл. 5.2–5.4: карусель (только объявления с promo = true) -->
     <v-container>
       <v-row justify="center">
         <v-col cols="12">
@@ -21,6 +22,7 @@
       </v-row>
     </v-container>
 
+    <!-- Гл. 5.5: grid со всеми объявлениями -->
     <v-container>
       <v-row>
         <v-col
@@ -37,7 +39,8 @@
             <v-card-actions>
               <v-spacer></v-spacer>
               <v-btn variant="text" :to="'/ad/' + ad.id">Open</v-btn>
-              <v-btn color="warning">Buy</v-btn>
+              <!-- Гл. 18.1: глобальный компонент покупки -->
+              <buy-ad-modal :ad="ad"></buy-ad-modal>
             </v-card-actions>
           </v-card>
         </v-col>
@@ -46,9 +49,9 @@
   </div>
 </template>
 
-
 <script>
 export default {
+  // Гл. 10.4: данные берём из store
   computed: {
     promoAds () {
       return this.$store.getters.promoAds

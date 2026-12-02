@@ -1,4 +1,6 @@
-// Объявления: тема проекта — продажа велосипедов
+// Главы 10, 11, 16, 17: объявления.
+// Тема проекта — доска объявлений о продаже велосипедов.
+// Картинки лежат локально в public/img (без внешних ссылок).
 export default {
   state: {
     ads: [
@@ -56,6 +58,16 @@ export default {
   mutations: {
     createAd (state, payload) {
       state.ads.push(payload)
+    },
+    loadAds (state, payload) {
+      state.ads = payload
+    },
+    updateAd (state, { title, desc, id }) {
+      const ad = state.ads.find(a => {
+        return a.id === id
+      })
+      ad.title = title
+      ad.desc = desc
     }
   },
 
@@ -84,6 +96,30 @@ export default {
           commit('setLoading', false)
           commit('setError', 'Ошибка создания объявления')
           throw 'Упс... Ошибка создания объявления'
+        })
+      }
+    },
+
+    async updateAd ({ commit }, { title, desc, id }) {
+      commit('clearError')
+      commit('setLoading', true)
+
+      // Заглушка запроса
+      const isRequestOk = true
+      const promise = new Promise(function (resolve) {
+        resolve('Done')
+      })
+
+      if (isRequestOk) {
+        await promise.then(() => {
+          commit('updateAd', { title, desc, id })
+          commit('setLoading', false)
+        })
+      } else {
+        await promise.then(() => {
+          commit('setLoading', false)
+          commit('setError', 'Ошибка редактирования объявления')
+          throw 'Упс... Ошибка редактирования объявления'
         })
       }
     }

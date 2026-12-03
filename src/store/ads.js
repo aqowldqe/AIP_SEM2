@@ -8,7 +8,7 @@ export default {
         title: 'Горный велосипед Stels Navigator 29"',
         desc: 'Алюминиевая рама 19", 21 скорость, дисковые тормоза. Пробег около 800 км, состояние отличное. Цена 24 500 ₽.',
         promo: true,
-        src: '/img/bike-1.svg',
+        src: '/img/горный.jpg',
         id: '1',
         userId: '1'
       },
@@ -16,7 +16,7 @@ export default {
         title: 'Шоссейный велосипед Merida Scultura',
         desc: 'Карбоновая рама, группа Shimano 105, лёгкие колёса. Для тренировок и гонок. Цена 89 000 ₽.',
         promo: true,
-        src: '/img/bike-2.svg',
+        src: '/img/шоссейный.jpg',
         id: '2',
         userId: '1'
       },
@@ -24,7 +24,7 @@ export default {
         title: 'Городской велосипед Aist Cruiser',
         desc: 'Удобная посадка, багажник, крылья и фонарь в комплекте. Идеален для поездок по городу. Цена 12 900 ₽.',
         promo: true,
-        src: '/img/bike-3.svg',
+        src: '/img/городской.jpg',
         id: '3',
         userId: '1'
       },
@@ -32,7 +32,7 @@ export default {
         title: 'Детский велосипед Novatrack 16"',
         desc: 'Для детей 4–6 лет, съёмные боковые колёса, защита цепи. Почти новый. Цена 5 200 ₽.',
         promo: true,
-        src: '/img/bike-4.svg',
+        src: '/img/детский.jpg',
         id: '4',
         userId: '2'
       },
@@ -40,7 +40,7 @@ export default {
         title: 'Электровелосипед Eltreco Ultra',
         desc: 'Мотор-колесо 350 Вт, запас хода до 40 км, съёмный аккумулятор. Цена 58 000 ₽.',
         promo: false,
-        src: '/img/bike-5.svg',
+        src: '/img/электро.jpg',
         id: '5',
         userId: '2'
       },
@@ -48,7 +48,7 @@ export default {
         title: 'Складной велосипед Dahon 20"',
         desc: 'Складывается за 15 секунд, помещается в багажник. Лёгкая алюминиевая рама. Цена 18 700 ₽.',
         promo: false,
-        src: '/img/bike-6.svg',
+        src: '/img/складсной.jpg',
         id: '6',
         userId: '2'
       }
